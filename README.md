@@ -16,10 +16,10 @@ A Python script that imports Pinterest board pins as bookmarks into Karakeep.
 
 ## Setup
 
-1. Edit this file to configure your Pinterest boards and Karakeep credentials:
-   - `board_url_arr`: List of Pinterest board URLs to import
-   - `karakeep_url`: Your Karakeep API URL
-   - `karakeep_key`: Your Karakeep API key
+1. Set the following environment variables:
+   - `BOARD_URLS`: Comma-separated list of Pinterest board URLs to import
+   - `KARAKEEP_URL`: Your Karakeep API URL
+   - `KARAKEEP_KEY`: Your Karakeep API key
 
 2. Install dependencies:
    ```bash
@@ -29,7 +29,57 @@ A Python script that imports Pinterest board pins as bookmarks into Karakeep.
 ## Usage
 
 ```bash
-python pinterest_to_karakeep.py
+export BOARD_URLS="https://pinterest.com/user/boardName1/,https://pinterest.com/user/boardName2/"
+export KARAKEEP_URL="https://karakeep.example.com/api"
+export KARAKEEP_KEY="your-api-key"
+python pinteresGrabber.py
+```
+
+## Examples
+
+### Import a single board
+
+```bash
+BOARD_URLS="https://pinterest.com/user/boardName/" \
+KARAKEEP_URL="https://karakeep.example.com/api" \
+KARAKEEP_KEY="your-api-key" \
+python pinteresGrabber.py
+```
+
+### Import multiple boards
+
+Separate board URLs with commas and spaces are optional:
+
+```bash
+export BOARD_URLS="https://pinterest.com/user/boardA/, https://pinterest.com/user/boardB/, https://pinterest.com/user/boardC/"
+export KARAKEEP_URL="https://karakeep.example.com/api"
+export KARAKEEP_KEY="your-api-key"
+python pinteresGrabber.py
+```
+
+### Using a `.env` file
+
+Create a `.env` file (do not commit it):
+
+```dotenv
+BOARD_URLS=https://pinterest.com/user/boardName1/,https://pinterest.com/user/boardName2/
+KARAKEEP_URL=https://karakeep.example.com/api
+KARAKEEP_KEY=your-api-key
+```
+
+Then load it before running:
+
+```bash
+set -a
+. ./.env
+set +a
+python pinteresGrabber.py
+```
+
+### Run from a cron job (daily at 03:00)
+
+```cron
+0 3 * * * cd /path/to/pinterestGrabber && env BOARD_URLS="https://pinterest.com/user/boardName/" KARAKEEP_URL="https://karakeep.example.com/api" KARAKEEP_KEY="your-api-key" python3 pinteresGrabber.py >> import.log 2>&1
 ```
 
 ## Output

@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 from time import sleep
 
 import requests
@@ -7,13 +8,17 @@ from pinterest_downloader import Pinterest
 
 p = Pinterest()
 board_url_arr = [
-    "https://pinterest.com/user/boardName1/",
-    "https://pinterest.com/user/boardName2/",
-    "https://pinterest.com/user/boardName3/",
-    "https://pinterest.com/user/boardName4/",
+    url.strip() for url in os.environ.get("BOARD_URLS", "").split(",") if url.strip()
 ]
-karakeep_url = "karakeepApiUrl"
-karakeep_key = "karakeepKey"
+karakeep_url = os.environ.get("KARAKEEP_URL", "")
+karakeep_key = os.environ.get("KARAKEEP_KEY", "")
+
+if not board_url_arr:
+    raise SystemExit("BOARD_URLS environment variable is not set")
+if not karakeep_url:
+    raise SystemExit("KARAKEEP_URL environment variable is not set")
+if not karakeep_key:
+    raise SystemExit("KARAKEEP_KEY environment variable is not set")
 
 
 # START DEF getAllPins
